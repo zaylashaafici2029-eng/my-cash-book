@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; padding: 10px; max-width: 100%; box-sizing: border-box; }
+        .input-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+        input { padding: 12px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; }
+        
+        button { 
+            width: 100%; padding: 15px; background-color: #ff00ff; 
+            color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;
+        }
+
+        .dashboard { display: flex; gap: 5px; margin-top: 15px; }
+        .box { padding: 10px; color: white; font-weight: bold; text-align: center; flex: 1; border-radius: 5px; font-size: 12px; }
+        #profitBox { background-color: #ff6b6b; }
+        #revenueBox { background-color: #845ef7; }
+        #countBox { background-color: #339af0; }
+
+        .item-list { margin-top: 15px; font-family: monospace; }
+        .row { background: black; color: #00ff00; padding: 10px; margin-bottom: 3px; font-size: 12px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <h2>Xisaabiyaha Faa'iidada</h2>
+    
+    <div class="input-group">
+        <input type="text" id="name" placeholder="Magaca Shayga">
+        <input type="number" id="revenue" placeholder="Lacagta iibka">
+        <input type="number" id="cost1" placeholder="Lafaha">
+        <input type="number" id="cost2" placeholder="Daliifariga (Optional)">
+    </div>
+    <button onclick="calculate()">xisaabi</button>
+
+    <div class="dashboard">
+        <div class="box" id="profitBox">Faa'iida<br><span id="valProfit">0$</span></div>
+        <div class="box" id="revenueBox">Lacagta Guud<br><span id="valRev">0$</span></div>
+        <div class="box" id="countBox">Inta alaab<br><span id="valCount">0</span></div>
+    </div>
+
+    <div id="list" class="item-list"></div>
+
+    <script>
+        let tp = 0, tr = 0, ct = 0;
+        function calculate() {
+            let n = document.getElementById('name').value;
+            let r = parseFloat(document.getElementById('revenue').value);
+            let c1 = parseFloat(document.getElementById('cost1').value);
+            // Qaybtan ayaa saxaysa: Haddii Daliifarigu madhan yahay, wuxuu u qaadanayaa 0
+            let c2 = parseFloat(document.getElementById('cost2').value) || 0;
+            
+            // Xaqiiji in meelaha qasabka ah ay buuxaan
+            if(n === "" || isNaN(r) || isNaN(c1)) {
+                alert("Fadlan buuxi Magaca, Lacagta, iyo Lafaha!");
+                return;
+            }
+            
+            let p = r - c1 - c2;
+            tp += p; tr += r; ct += 1;
+            
+            document.getElementById('valProfit').innerText = tp + "$";
+            document.getElementById('valRev').innerText = tr + "$";
+            document.getElementById('valCount').innerText = ct;
+            
+            let listDiv = document.getElementById('list');
+            listDiv.insertAdjacentHTML('beforeend', `<div class="row">${n} | Lacag ${r}$ | Laf ${c1}$ | Dl ${c2}$</div>`);
+            
+            // Nadiifi sanduuqyada
+            document.getElementById('name').value = "";
+            document.getElementById('revenue').value = "";
+            document.getElementById('cost1').value = "";
+            document.getElementById('cost2').value = "";
+        }
+    </script>
+</body>
+</html>
